@@ -1,0 +1,124 @@
+== M1 raw checks
+raw rows: 340249 | status: {'DELIVERED': 321328, 'REFUNDED': 10128, 'CANCELLED': 8793}
+exact duplicate rows: 1133 | duplicate order_id rows (extra copies): 3702
+duplicate groups differing in raw fields: {'gmv': 0, 'status': 0, 'created_at text': 1547, 'city text': 1794}
+Q11 raw rows with UTC ('Z') timestamps: 102224 | unparsed timestamps: 0
+duplicate groups whose timestamp still differs after UTC->IST: 0 of 3702
+city spellings in raw: 13 | unmapped: 0 | store-city mismatches: 0
+FUNNEL raw 340249 -> after dedupe 336547 -> after test removal 335647 -> cleaned delivered+refund rows 326986
+duplicates removed (Q10): 3702 | test orders removed: 900 | cancelled rows dropped: 8691
+unmatched refunds: 0
+nights since launch: 57 | night store cost total (INR): 2097600.0
+
+== Q1 delivered orders after cleaning (all 16 weeks): 316,981
+
+== Q2 net GMV since launch by city (ranked)
+            gross_gmv   refunds     net_gmv
+city                                       
+Bengaluru  32768929.0  645157.0  32123772.0
+Mumbai     29750190.0  586163.0  29164027.0
+Gurugram   17351667.0  334294.0  17017373.0
+Hyderabad  17133020.0  317167.0  16815853.0
+
+== Q3 night share of delivered orders since launch: 16.89% (29,343 of 173,726)
+
+== Q4 AOV (GMV) since launch
+band
+day      575.30
+night    475.08
+
+== Q5 on-time % since launch (rows with delivered_minutes)
+        mean    size
+band                
+day    66.58  144383
+night  80.31   29343
+
+== Q6 contribution margin per order since launch (INR)
+       orders       cm_sum  cm_per_order
+band                                    
+day    144383  14030313.76         97.17
+night   29343   -668313.43        -22.78
+
+== M2 margin by band and city (night includes allocated store cost)
+                 orders      cm_sum  cm_per_order
+band  city                                       
+day   Bengaluru   48679  4721095.36         96.98
+      Gurugram    25770  2515802.12         97.63
+      Hyderabad   25581  2484849.01         97.14
+      Mumbai      44353  4308567.26         97.14
+night Bengaluru   10070   -27015.72         -2.68
+      Gurugram     5239  -274579.95        -52.41
+      Hyderabad    5061  -273096.17        -53.96
+      Mumbai       8973   -93621.58        -10.43
+
+== M2 margin by hour (INR per order)
+      orders  cm_per_order
+hour                      
+0      12281        -22.43
+1       8796        -23.16
+2       5303        -22.87
+3       2963        -22.89
+6       1407         98.63
+7       2922         98.36
+8       4297         97.03
+9       5903         97.52
+10      7253         97.69
+11      8763         97.49
+12      8742         99.32
+13      7191         98.96
+14      7345         98.88
+15      7226         98.26
+16      8931         98.89
+17     10199         96.62
+18     11572         96.79
+19     13255         97.79
+20     13008         98.04
+21     11713         98.44
+22      8833         89.63
+23      5823         90.62
+
+== Q7 most negative night CM city: Hyderabad -53.96
+
+== Q8 night customers: 8,968 | placed 2+ night orders: 85.72% | placed 2+ orders of any kind: 97.97%
+
+== Q9 refund rate since launch
+       refund_gmv          gmv  refund_rate_pct
+band                                           
+day    1503782.75  83063651.18             1.81
+night   378998.28  13940154.26             2.72
+
+== M4 randomisation check
+assigned users: 42000 | free: 21098 | control: 20902
+pre-launch orders per user: free 3.408 vs control 3.414, p=0.826
+home city share (%):
+experiment_group  control  free_delivery
+home_city                               
+Bengaluru            34.1           34.4
+Gurugram             18.2           17.7
+Hyderabad            17.8           17.7
+Mumbai               29.9           30.3
+
+== Q12 night orders per assigned user since launch
+free 0.7467 | control 0.6501 | diff 0.0966 95% CI [0.0670, 0.1262] p=1.64e-10
+lift 14.85% 95% CI [9.99%, 19.72%]
+
+== M4 effects (free vs control)
+conversion (any order since launch): free 89.50% vs control 89.46% diff 0.04pp 95% CI [-0.55, 0.63] p=0.891
+frequency (orders per user): free 4.201 vs control 4.071 diff 0.129 95% CI [0.064, 0.195] p=0.000115
+AOV per order (order-level test): free 558.59 vs control 558.15 diff 0.44 95% CI [-2.08, 2.96] p=0.732
+contribution margin per assigned user (INR): free 311.02 vs control 325.33 diff -14.31 95% CI [-20.54, -8.07] p=6.8e-06
+contribution margin per order (order-level test, INR): free 74.04 vs control 79.91 diff -5.86 95% CI [-6.56, -5.17] p=5.36e-61
+
+== M4 novelty check: night orders per assigned user by launch week
+experiment_group  control  free_delivery  lift_pct
+launch_week                                       
+1                   0.079          0.108    36.573
+2                   0.079          0.100    27.188
+3                   0.085          0.095    12.047
+4                   0.079          0.090    14.423
+5                   0.080          0.088    10.191
+6                   0.081          0.092    12.509
+7                   0.082          0.088     7.467
+8                   0.084          0.084    -0.029
+
+== Bonus day orders per customer since launch: night-ordering 3.44 vs others 3.97 (observational, not causal)
