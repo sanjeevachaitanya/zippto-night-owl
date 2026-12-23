@@ -10,7 +10,7 @@
 
 1. **Night orders are margin-negative in every city.** Contribution margin per order is −₹2.68 in Bengaluru, −₹10.43 in Mumbai, −₹52.41 in Gurugram and −₹53.96 in Hyderabad (worst). Before store cost, night orders make about ₹50 each in Gurugram and Hyderabad. The ₹524,400 store cost per city (4 stores × 57 nights × ₹2,300) wipes that out. Night volume is 16.9% of orders since launch.
 
-2. **The free-delivery lift is real but fading.** Free-delivery users place 14.9% more night orders than control (0.747 vs 0.650 per user, 95% CI 10.3–19.4%, p < 0.001). The lift falls from +37% in week 1 to 0% in week 8. Conversion does not differ (21.5% vs 21.2%, p ≈ 0.38). Randomisation looks balanced on pre-launch orders (3.41 vs 3.41). Growth's habit claim is not supported yet. The data shows novelty, not habit.
+2. **The free-delivery lift is real but fading.** Free-delivery users place 14.9% more night orders than control (0.747 vs 0.650 per user, 95% CI 10.0–19.7%, p < 0.001). The lift falls from +37% in week 1 to 0% in week 8. Conversion does not differ (89.5% vs 89.5%, p = 0.89). Free-delivery users order more overall (4.20 vs 4.07), but margin per assigned user is ₹14 lower (₹311 vs ₹325, p < 0.001). Free delivery is costing margin, not paying back. Randomisation looks balanced on pre-launch orders (3.41 vs 3.41). Growth's habit claim is not supported yet. The data shows novelty, not habit.
 
 3. **Night customers come back, but the sign is mixed.** 85.7% of customers with a night order placed 2+ night orders, so repeat use exists. Night orders also have a higher refund rate (2.7% vs 1.8% of GMV) and a lower AOV (₹475 vs ₹575). On-time is better at night (80% vs 67%), which is a plus but does not offset the margin.
 

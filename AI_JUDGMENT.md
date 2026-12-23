@@ -11,7 +11,7 @@
 - **Counts at each step.** Funnel: raw 340,249 → after dedupe 336,547 → after test removal 335,647 → delivered 316,981. Each step is printed by `analysis.py`.
 - **Cross-checks.** City spellings map to store cities with 0 mismatches. Every refund matches a base order (0 unmatched). Every night order comes from a night-enabled store (0 exceptions).
 - **Cost arithmetic.** Store cost is 4 stores × 57 nights × ₹2,300 = ₹524,400 per city, and the four cities sum to ₹2,097,600. I recomputed this by hand.
-- **Experiment.** I recomputed the conversion test by hand (z ≈ 0.9, p ≈ 0.38). The night-order lift is from the script and its CI is the delta-method interval.
+- **Experiment.** My first draft quoted a conversion rate of 21.5% and p ≈ 0.38 from memory. The script's actual result is 89.5% and p = 0.89, so the draft was wrong and I corrected it against `results.txt`.
 
 ## Where AI was wrong
 
